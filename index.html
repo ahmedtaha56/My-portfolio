@@ -1,0 +1,2078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syed Ahmed Taha - React Native Full Stack Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --secondary: #ec4899;
+            --secondary-light: #f472b6;
+            --dark: #0f172a;
+            --dark-light: #1e293b;
+            --light: #f8fafc;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --accent: #14b8a6;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+            background: linear-gradient(135deg, #0f172a 0%, #1a1f35 100%);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ==================== ANIMATED BACKGROUND ==================== */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* ==================== NAVBAR ==================== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.92);
+            backdrop-filter: blur(15px);
+            padding: 1.2rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(99, 102, 241, 0.15);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 0.5px;
+            flex-shrink: 0;
+            font-family: 'Space Grotesk', sans-serif;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #6366f1, #ec4899);
+            transition: width 0.3s ease;
+            border-radius: 1px;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* ==================== HAMBURGER MENU ==================== */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .hamburger span {
+            width: 26px;
+            height: 3px;
+            background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+            border-radius: 2px;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            display: block;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(11px, 11px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+            transform: translateX(-10px);
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+        }
+
+        /* ==================== MOBILE MENU ==================== */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 70px;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.98) 0%, rgba(26, 31, 53, 0.98) 100%);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(99, 102, 241, 0.2);
+            flex-direction: column;
+            padding: 1.5rem 0;
+            gap: 0;
+            z-index: 999;
+            animation: slideDown 0.4s ease-out;
+            max-height: calc(100vh - 70px);
+            overflow-y: auto;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .mobile-menu.active {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 1.2rem 2rem;
+            border-left: 4px solid transparent;
+            display: block;
+            font-size: 1rem;
+            letter-spacing: 0.3px;
+        }
+
+        .mobile-menu a:hover {
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--primary);
+            border-left-color: var(--primary);
+            padding-left: 2.2rem;
+        }
+
+        @keyframes slideDown {
+            from { 
+                opacity: 0;
+                transform: translateY(-15px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ==================== HERO SECTION ==================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8rem 5rem 4rem 5rem;
+            position: relative;
+            overflow: hidden;
+            gap: 5rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .hero-content {
+            flex: 1;
+            z-index: 10;
+            max-width: 650px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 4.2rem;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            color: #f1f5f9;
+            font-weight: 800;
+            font-family: 'Space Grotesk', sans-serif;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+            animation: slideInRight 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: #94a3b8;
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+            animation: fadeInUp 0.8s ease-out 0.3s both;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .btn {
+            padding: 1.05rem 2.8rem;
+            border-radius: 60px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            font-size: 1rem;
+            text-decoration: none;
+            display: inline-block;
+            border: 2px solid var(--primary);
+            letter-spacing: 0.3px;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1, #ec4899);
+            color: white;
+            border: none;
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(99, 102, 241, 0.15);
+            transform: translateY(-4px);
+            border-color: var(--primary-light);
+            color: var(--primary-light);
+        }
+
+        .hero-extra {
+            font-size: 0.95rem;
+            color: #64748b;
+            margin-top: 2rem;
+            animation: fadeInUp 0.8s ease-out 0.5s both;
+        }
+
+        .hero-3d {
+            flex: 1;
+            height: 500px;
+            position: relative;
+            display: none;
+        }
+
+        .hero-3d.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: rgba(99, 102, 241, 0.12);
+            border: 1.5px solid rgba(99, 102, 241, 0.25);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 2rem;
+            color: #f1f5f9;
+            font-weight: 600;
+            animation: float 3s ease-in-out infinite;
+            font-size: 1.15rem;
+            box-shadow: 0 8px 32px rgba(99, 102, 241, 0.1);
+        }
+
+        .card-1 { width: 220px; top: 10%; right: 10%; animation-delay: 0s; }
+        .card-2 { width: 200px; bottom: 20%; left: 10%; animation-delay: 1s; }
+        .card-3 { width: 210px; top: 50%; right: 5%; animation-delay: 2s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(20px) rotate(2deg); }
+        }
+
+        /* ==================== SECTIONS ==================== */
+        section {
+            padding: 7rem 5rem;
+            min-height: auto;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 3.2rem;
+            font-weight: 800;
+            margin-bottom: 3.5rem;
+            position: relative;
+            display: inline-block;
+            color: #f1f5f9;
+            font-family: 'Space Grotesk', sans-serif;
+            letter-spacing: -0.5px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -18px;
+            left: 0;
+            width: 120px;
+            height: 6px;
+            background: linear-gradient(90deg, #6366f1, #ec4899);
+            border-radius: 3px;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        /* ==================== ABOUT SECTION ==================== */
+        .about {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(236, 72, 153, 0.08) 100%);
+            border-top: 1px solid rgba(99, 102, 241, 0.1);
+            border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            margin-top: 3rem;
+        }
+
+        .about-text h3 {
+            font-size: 1.9rem;
+            color: var(--primary);
+            margin-bottom: 1.8rem;
+            font-weight: 700;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .about-text p {
+            color: #94a3b8;
+            line-height: 1.9;
+            margin-bottom: 1.8rem;
+            font-size: 1.05rem;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .stat-box {
+            background: rgba(99, 102, 241, 0.12);
+            border: 1.5px solid rgba(99, 102, 241, 0.2);
+            border-radius: 18px;
+            padding: 2.2rem;
+            text-align: center;
+            backdrop-filter: blur(15px);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.08);
+        }
+
+        .stat-box:hover {
+            border-color: var(--primary);
+            box-shadow: 0 12px 35px rgba(99, 102, 241, 0.2);
+            transform: translateY(-8px);
+            background: rgba(99, 102, 241, 0.15);
+        }
+
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #6366f1, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .stat-text {
+            color: #94a3b8;
+            margin-top: 0.8rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .about-image {
+            background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+            border-radius: 25px;
+            padding: 3rem;
+            color: white;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 20px 60px rgba(99, 102, 241, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .about-image-emoji { 
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .about-image p { 
+            color: white !important;
+            text-align: center;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 1;
+            line-height: 1.7;
+        }
+
+        /* ==================== SKILLS SECTION ==================== */
+        .skills {
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.06) 0%, rgba(99, 102, 241, 0.06) 100%);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .skill-card {
+            background: rgba(99, 102, 241, 0.12);
+            border: 1.5px solid rgba(99, 102, 241, 0.2);
+            border-radius: 20px;
+            padding: 2.5rem;
+            backdrop-filter: blur(15px);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.1), transparent);
+            transition: left 0.6s ease;
+            z-index: 0;
+        }
+
+        .skill-card:hover::before {
+            left: 100%;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-12px);
+            border-color: var(--primary);
+            box-shadow: 0 15px 45px rgba(99, 102, 241, 0.25);
+            background: rgba(99, 102, 241, 0.15);
+        }
+
+        .skill-icon { 
+            font-size: 3rem;
+            margin-bottom: 1.2rem;
+            display: block;
+            position: relative;
+            z-index: 1;
+        }
+
+        .skill-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #f1f5f9;
+            font-weight: 700;
+            font-family: 'Space Grotesk', sans-serif;
+            position: relative;
+            z-index: 1;
+        }
+
+        .skill-card p { 
+            color: #94a3b8;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ==================== PROJECTS SECTION ==================== */
+        .projects {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.5) 0%, rgba(26, 31, 53, 0.5) 100%);
+            border-top: 1px solid rgba(99, 102, 241, 0.1);
+        }
+
+        .projects-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 4.5rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1.5px solid rgba(99, 102, 241, 0.2);
+            border-radius: 25px;
+            padding: 3.5rem;
+            backdrop-filter: blur(15px);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 12px 35px rgba(99, 102, 241, 0.12);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .project-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 20px 50px rgba(99, 102, 241, 0.25);
+            transform: translateY(-6px);
+            background: rgba(99, 102, 241, 0.12);
+        }
+
+        .project-card.reverse { grid-template-columns: 1fr 1fr; }
+        .project-card.reverse .project-image { order: 2; }
+        .project-card.reverse .project-content { order: 1; }
+
+        .project-image {
+            background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+            border-radius: 20px;
+            padding: 2.5rem;
+            min-height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.9rem;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.3);
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .project-image::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .project-content h3 {
+            font-size: 2.2rem;
+            color: #f1f5f9;
+            margin-bottom: 1.8rem;
+            font-weight: 700;
+            font-family: 'Space Grotesk', sans-serif;
+            position: relative;
+            z-index: 1;
+        }
+
+        .project-description {
+            color: #94a3b8;
+            line-height: 1.9;
+            margin-bottom: 1.8rem;
+            font-size: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.9rem;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tech-tag {
+            background: rgba(99, 102, 241, 0.25);
+            color: var(--primary-light);
+            padding: 0.7rem 1.4rem;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .tech-tag:hover {
+            background: rgba(99, 102, 241, 0.35);
+            border-color: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        .project-features { 
+            margin-bottom: 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .project-features p {
+            color: #94a3b8;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .project-features p::before {
+            content: '✓';
+            color: var(--secondary);
+            font-weight: 900;
+            margin-right: 1rem;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .project-links .btn { 
+            padding: 0.9rem 2rem;
+            font-size: 0.95rem;
+        }
+
+        .view-details {
+            background: linear-gradient(135deg, #6366f1, #ec4899);
+            color: white;
+            border: none !important;
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .view-details:hover { 
+            transform: translateX(6px) translateY(-3px);
+            box-shadow: 0 12px 30px rgba(99, 102, 241, 0.4);
+        }
+
+        /* ==================== CONTACT SECTION ==================== */
+        .contact {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(236, 72, 153, 0.08) 100%);
+            border-top: 1px solid rgba(99, 102, 241, 0.1);
+            text-align: center;
+        }
+
+        .contact-content { 
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .contact-content h2 {
+            font-size: 3.2rem;
+            color: #f1f5f9;
+            margin-bottom: 1.8rem;
+            font-weight: 800;
+            font-family: 'Space Grotesk', sans-serif;
+            letter-spacing: -0.5px;
+        }
+
+        .contact-content p {
+            color: #94a3b8;
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+            line-height: 1.9;
+        }
+
+        .contact-info {
+            background: rgba(99, 102, 241, 0.12);
+            border: 1.5px solid rgba(99, 102, 241, 0.2);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2.5rem 0;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .contact-info:hover {
+            border-color: var(--primary);
+            box-shadow: 0 12px 35px rgba(99, 102, 241, 0.2);
+        }
+
+        .contact-info p { 
+            margin-bottom: 1.3rem;
+            color: #94a3b8;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .contact-info strong { 
+            color: #f1f5f9;
+            font-weight: 600;
+        }
+
+        .contact-info a { 
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .contact-info a:hover { 
+            color: var(--secondary);
+            text-decoration: underline;
+        }
+
+        /* ==================== MODAL ==================== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.88);
+            z-index: 2000;
+            overflow-y: auto;
+            backdrop-filter: blur(8px);
+            padding: 2rem 1rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 2.5rem;
+            padding-bottom: 2.5rem;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1f35 0%, #2d3142 100%);
+            border-radius: 25px;
+            padding: 3rem;
+            max-width: 900px;
+            width: 100%;
+            border: 1.5px solid rgba(99, 102, 241, 0.2);
+            position: relative;
+            animation: modalSlideDown 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            max-height: 90vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            box-sizing: border-box;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes modalSlideDown {
+            from { 
+                opacity: 0;
+                transform: translateY(-30px) scale(0.95);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 2.2rem;
+            right: 2.2rem;
+            background: rgba(99, 102, 241, 0.2);
+            border: none;
+            color: #f1f5f9;
+            font-size: 2.5rem;
+            cursor: pointer;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 2001;
+            font-weight: 300;
+        }
+
+        .close-btn:hover { 
+            background: var(--primary);
+            transform: rotate(90deg) scale(1.1);
+        }
+
+        .modal h2 {
+            font-size: 2.6rem;
+            color: #f1f5f9;
+            margin-bottom: 2.2rem;
+            font-weight: 800;
+            padding-right: 3.5rem;
+            font-family: 'Space Grotesk', sans-serif;
+            letter-spacing: -0.5px;
+        }
+
+        .modal-section { 
+            margin-bottom: 3rem;
+            overflow: visible;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .modal-section h3 {
+            color: var(--primary);
+            font-size: 1.6rem;
+            margin-bottom: 1.3rem;
+            font-weight: 700;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .modal-section p {
+            color: #94a3b8;
+            line-height: 1.9;
+            margin-bottom: 1.2rem;
+            font-size: 0.95rem;
+        }
+
+        .modal-section ul { 
+            margin-left: 2rem;
+            color: #94a3b8;
+        }
+
+        .modal-section li { 
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        /* ==================== SCREENSHOTS GALLERY ==================== */
+        .screenshots-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+            width: 100%;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .screenshot {
+            width: 100%;
+            aspect-ratio: 9 / 18;
+            border-radius: 12px;
+            border: 2px solid rgba(99, 102, 241, 0.3);
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(236, 72, 153, 0.2));
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            overflow: hidden;
+            display: flex;
+            position: relative;
+        }
+
+        .screenshot-inner {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            overflow: hidden;
+        }
+
+        .screenshot-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            flex-shrink: 0;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .screenshot:hover {
+            border-color: var(--primary);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.35);
+            transform: translateY(-8px);
+        }
+
+        .screenshot:hover .screenshot-inner img {
+            transform: scale(1.08);
+        }
+
+        .architecture-diagram {
+            background: rgba(99, 102, 241, 0.12);
+            border: 1.5px solid rgba(99, 102, 241, 0.2);
+            border-radius: 12px;
+            padding: 1.8rem;
+            margin-top: 1.5rem;
+            color: #cbd5e1;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            line-height: 1.7;
+        }
+
+        .api-flow {
+            background: rgba(99, 102, 241, 0.12);
+            border: 1.5px solid rgba(99, 102, 241, 0.2);
+            border-radius: 12px;
+            padding: 1.8rem;
+            margin-top: 1.5rem;
+            color: #94a3b8;
+        }
+
+        .api-flow ul { 
+            margin-left: 1.8rem;
+            margin-top: 0.8rem;
+        }
+
+        .api-flow li { 
+            margin-bottom: 0.8rem;
+            line-height: 1.7;
+        }
+
+        .api-flow strong {
+            color: #f1f5f9;
+            font-weight: 600;
+        }
+
+        /* ==================== FOOTER ==================== */
+        footer {
+            background: rgba(15, 23, 42, 0.6);
+            border-top: 1px solid rgba(99, 102, 241, 0.15);
+            padding: 3rem 5rem;
+            text-align: center;
+            color: #94a3b8;
+        }
+
+        footer p { 
+            margin-bottom: 0.7rem;
+            font-size: 0.95rem;
+        }
+
+        footer p:last-child { 
+            font-size: 0.85rem;
+            margin-top: 0.8rem;
+            color: #64748b;
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 1200px) {
+            .about-content { gap: 3rem; }
+            .project-card { padding: 2.5rem; gap: 2.5rem; }
+            section { padding: 5rem 4rem; }
+        }
+
+        @media (max-width: 1024px) {
+            .screenshots-gallery {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+                gap: 0.8rem;
+            }
+
+            .hero { padding: 7rem 3rem 3rem 3rem; gap: 3rem; }
+            .hero h1 { font-size: 3.5rem; }
+        }
+
+        @media (max-width: 768px) {
+            nav { 
+                padding: 1rem 1.5rem;
+                gap: 1rem;
+            }
+
+            .logo { font-size: 1.1rem; }
+
+            .hamburger { display: flex; }
+
+            nav ul { display: none; }
+
+            .mobile-menu { top: 65px; }
+
+            .hero {
+                flex-direction: column;
+                padding: 4rem 1.5rem 2rem 1.5rem;
+                gap: 2rem;
+                min-height: auto;
+                justify-content: flex-start;
+            }
+
+            .hero::before {
+                display: none;
+            }
+
+            .hero h1 { 
+                font-size: 2.8rem;
+                margin-bottom: 1.2rem;
+            }
+
+            .hero p { 
+                font-size: 1rem;
+                margin-bottom: 1.8rem;
+            }
+
+            .hero-3d { display: none !important; }
+
+            section { 
+                padding: 3.5rem 1.5rem;
+            }
+
+            .section-title { 
+                font-size: 2.2rem;
+                margin-bottom: 2rem;
+            }
+
+            .section-title::after {
+                width: 80px;
+                bottom: -12px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                margin-top: 1.5rem;
+            }
+
+            .about-image { 
+                min-height: 300px;
+                padding: 2rem;
+            }
+
+            .about-image-emoji { font-size: 3.5rem; }
+
+            .skills-grid { 
+                grid-template-columns: 1fr;
+                gap: 1.8rem;
+            }
+
+            .skill-card {
+                padding: 2rem;
+            }
+
+            .project-card {
+                grid-template-columns: 1fr;
+                padding: 2rem;
+                gap: 1.8rem;
+            }
+
+            .project-card.reverse { 
+                grid-template-columns: 1fr;
+            }
+
+            .project-card.reverse .project-image { order: 1; }
+            .project-card.reverse .project-content { order: 2; }
+
+            .project-image { 
+                min-height: 280px;
+                font-size: 1.6rem;
+                padding: 2rem;
+            }
+
+            .project-content h3 { 
+                font-size: 1.7rem;
+                margin-bottom: 1.2rem;
+            }
+
+            .project-description {
+                font-size: 0.95rem;
+                margin-bottom: 1.2rem;
+            }
+
+            .modal-content { 
+                padding: 1.5rem;
+                max-width: 95%;
+                border-radius: 20px;
+            }
+
+            .close-btn { 
+                top: 1.2rem;
+                right: 1.2rem;
+                width: 45px;
+                height: 45px;
+                font-size: 1.8rem;
+            }
+
+            .modal h2 { 
+                font-size: 1.9rem;
+                padding-right: 2.5rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .modal-section h3 {
+                font-size: 1.3rem;
+                margin-bottom: 0.9rem;
+            }
+
+            .modal-section p {
+                font-size: 0.9rem;
+                margin-bottom: 0.9rem;
+            }
+
+            .cta-buttons { 
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .btn { 
+                width: 100%;
+                text-align: center;
+                padding: 1rem 2.2rem;
+            }
+
+            .screenshots-gallery {
+                grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+                gap: 0.6rem;
+            }
+
+            .contact-info { 
+                padding: 2rem;
+                margin: 1.5rem 0;
+            }
+
+            .about-stats { 
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+                margin-top: 1.5rem;
+            }
+
+            .contact-content h2 {
+                font-size: 2.2rem;
+            }
+
+            .contact-content p {
+                font-size: 1rem;
+                margin-bottom: 1.5rem;
+            }
+
+            footer {
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav { 
+                padding: 0.8rem 1rem;
+            }
+
+            .logo { 
+                font-size: 0.95rem;
+                letter-spacing: 0;
+            }
+
+            .hamburger span { 
+                width: 24px;
+                height: 2.5px;
+            }
+
+            .hero { 
+                padding: 3rem 1rem 2rem 1rem;
+                gap: 1.5rem;
+            }
+
+            .hero h1 { 
+                font-size: 2rem;
+                margin-bottom: 1rem;
+                line-height: 1.2;
+            }
+
+            .hero p { 
+                font-size: 0.9rem;
+                margin-bottom: 1.5rem;
+                line-height: 1.6;
+            }
+
+            .hero-extra { 
+                font-size: 0.8rem;
+            }
+
+            .cta-buttons { 
+                flex-direction: column;
+                gap: 0.8rem;
+                margin-bottom: 2rem;
+            }
+
+            .btn { 
+                padding: 0.9rem 2rem;
+                font-size: 0.9rem;
+            }
+
+            section { 
+                padding: 2.5rem 1rem;
+            }
+
+            .section-title { 
+                font-size: 1.6rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .section-title::after { 
+                width: 50px;
+                height: 4px;
+                bottom: -8px;
+            }
+
+            .about-image { 
+                padding: 1.5rem;
+                min-height: 280px;
+            }
+
+            .about-image-emoji { 
+                font-size: 2.8rem;
+            }
+
+            .about-image p {
+                font-size: 1rem;
+            }
+
+            .about-text h3 {
+                font-size: 1.4rem;
+            }
+
+            .about-text p {
+                font-size: 0.95rem;
+                line-height: 1.7;
+            }
+
+            .skill-card { 
+                padding: 1.5rem;
+            }
+
+            .skill-icon { font-size: 2.5rem; }
+
+            .skill-card h3 { font-size: 1.2rem; }
+
+            .skill-card p { font-size: 0.9rem; }
+
+            .project-card { 
+                padding: 1.5rem;
+                gap: 1.5rem;
+            }
+
+            .project-image { 
+                min-height: 220px;
+                font-size: 1.4rem;
+                padding: 1.5rem;
+            }
+
+            .project-content h3 { 
+                font-size: 1.4rem;
+                margin-bottom: 1rem;
+            }
+
+            .project-description {
+                font-size: 0.9rem;
+                margin-bottom: 1rem;
+            }
+
+            .project-features p { 
+                font-size: 0.85rem;
+            }
+
+            .tech-tag { 
+                padding: 0.5rem 1rem;
+                font-size: 0.75rem;
+            }
+
+            .project-links { 
+                gap: 0.6rem;
+            }
+
+            .project-links .btn { 
+                padding: 0.8rem 1.5rem;
+                font-size: 0.8rem;
+            }
+
+            .mobile-menu { 
+                padding: 1rem 0;
+                gap: 0;
+            }
+
+            .mobile-menu a { 
+                padding: 0.9rem 1.2rem;
+                font-size: 0.95rem;
+            }
+
+            .modal-content { 
+                padding: 1rem;
+                border-radius: 15px;
+            }
+
+            .modal h2 { 
+                font-size: 1.6rem;
+                padding-right: 2.2rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .modal-section { margin-bottom: 2rem; }
+
+            .modal-section h3 { 
+                font-size: 1.1rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .modal-section p {
+                font-size: 0.85rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .contact-content h2 { 
+                font-size: 1.8rem;
+            }
+
+            .contact-content p { 
+                font-size: 0.9rem;
+                margin-bottom: 1.2rem;
+            }
+
+            .contact-info { 
+                padding: 1.2rem;
+                margin: 1rem 0;
+            }
+
+            .contact-info p {
+                font-size: 0.85rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .screenshots-gallery {
+                grid-template-columns: repeat(auto-fill, minmax(75px, 1fr));
+                gap: 0.5rem;
+            }
+
+            .architecture-diagram {
+                font-size: 0.75rem;
+                padding: 1.2rem;
+                margin-top: 1rem;
+            }
+
+            footer { 
+                padding: 1.5rem 1rem;
+                font-size: 0.8rem;
+            }
+
+            footer p { 
+                margin-bottom: 0.4rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .logo { font-size: 0.85rem; }
+
+            .hero h1 { font-size: 1.6rem; }
+
+            .section-title { font-size: 1.4rem; }
+
+            .btn { 
+                padding: 0.8rem 1.8rem;
+                font-size: 0.8rem;
+            }
+
+            .modal h2 { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ==================== NAVBAR ==================== -->
+    <nav>
+        <div class="logo">SYED AHMED TAHA</div>
+        <ul>
+            <li><a href="#home" class="nav-link">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#skills" class="nav-link">Skills</a></li>
+            <li><a href="#projects" class="nav-link">Projects</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- ==================== MOBILE MENU ==================== -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#home" class="mobile-link">Home</a>
+        <a href="#about" class="mobile-link">About</a>
+        <a href="#skills" class="mobile-link">Skills</a>
+        <a href="#projects" class="mobile-link">Projects</a>
+        <a href="#contact" class="mobile-link">Contact</a>
+    </div>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>React Native <span>Full Stack Developer</span></h1>
+            <p>Building scalable mobile applications with cutting-edge technology. Specialized in React Native, Expo, and AI-powered backend integration.</p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary" onclick="scrollToContact()">Get In Touch</button>
+                <a href="#projects" class="btn btn-secondary">View My Work</a>
+            </div>
+            <p class="hero-extra">✨ 2 Production Apps | Full Stack Expertise | React Native + Expo Specialist</p>
+        </div>
+        <div class="hero-3d show">
+            <div class="floating-card card-1">🚀 React Native</div>
+            <div class="floating-card card-2">⚡ Full Stack</div>
+            <div class="floating-card card-3">🤖 AI Powered</div>
+        </div>
+    </section>
+
+    <!-- ==================== ABOUT SECTION ==================== -->
+    <section class="about" id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Passionate React Native Developer</h3>
+                <p>I'm a full-stack developer specializing in React Native and Expo, with hands-on experience building production-ready mobile applications. I combine clean code practices with modern UI/UX principles to create seamless user experiences.</p>
+                <p>My journey in development has led me to create two fully functional applications: Poultry Pro, an AI-powered poultry management platform, and Inventory Manager. Both feature complex architectures, API integrations, and comprehensive database management. I'm passionate about solving real-world problems through technology.</p>
+                <p>Currently focused on expanding my expertise in AI integration, backend technologies, cloud deployment, and scalable system design. Always eager to learn new technologies and collaborate with talented teams to build impactful solutions.</p>
+                <div class="about-stats">
+                    <div class="stat-box">
+                        <div class="stat-number">2+</div>
+                        <div class="stat-text">Production Apps</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">1+</div>
+                        <div class="stat-text">Years Experience</div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image">
+                <div class="about-image-emoji">👨‍💻</div>
+                <p>Building scalable, efficient, and beautiful mobile applications</p>
+                <p>📧 paraboyy56@gmail.com</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SKILLS SECTION ==================== -->
+    <section class="skills" id="skills">
+        <h2 class="section-title">Skills & Technologies</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <div class="skill-icon">⚛️</div>
+                <h3>React Native</h3>
+                <p>Expert in building cross-platform mobile apps with React Native and Expo, including navigation, state management, and performance optimization.</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">🎨</div>
+                <h3>UI/UX Design</h3>
+                <p>Creating intuitive and visually appealing interfaces. Experience with responsive design patterns and modern design principles.</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">⚙️</div>
+                <h3>Backend Integration</h3>
+                <p>Building and integrating REST APIs, managing data with Node.js/Express, MongoDB, and Firebase. Skilled in API design and database optimization.</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">🔥</div>
+                <h3>Supabase</h3>
+                <p>Real-time database management with PostgreSQL, authentication, edge functions, and deployment. Experience in serverless architecture and SQL databases.</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">📦</div>
+                <h3>State Management</h3>
+                <p>Redux, Context API, and Zustand expertise. Complex state management for scalable applications with multiple business modules.</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">🤖</div>
+                <h3>AI Integration</h3>
+                <p>Medium-level expertise integrating AI and ML models into mobile apps. Experience with predictions, analysis tools, and intelligent features powered by AI.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PROJECTS SECTION ==================== -->
+    <section class="projects" id="projects">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="projects-container">
+
+            <!-- POULTRY PRO -->
+            <div class="project-card">
+                <div class="project-image">🐔 POULTRY PRO</div>
+                <div class="project-content">
+                    <h3>Poultry Pro – AI-Powered Poultry Management App</h3>
+                    <p class="project-description">An all-in-one full-stack mobile application for small-scale farmers, shopkeepers, and home poultry keepers. Combines AI-based disease detection, a buy/sell marketplace, a farming guide, an AI chatbot, and real-time news to bridge the gap between technology and traditional poultry practices.</p>
+                    <div class="project-features">
+                        <p>AI disease detection via chicken stool image analysis</p>
+                        <p>Buy/Sell marketplace with in-app chat</p>
+                        <p>Poultry farming guide with care & hygiene tips</p>
+                        <p>AI chatbot for instant poultry health support</p>
+                        <p>Real-time news: outbreaks, weather & market prices</p>
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-tag">React Native</span>
+                        <span class="tech-tag">Expo</span>
+                        <span class="tech-tag">Node.js</span>
+                        <span class="tech-tag">Python AI</span>
+                        <span class="tech-tag">Supabase</span>
+                        <span class="tech-tag">MongoDB</span>
+                    </div>
+                    <div class="project-links">
+                        <button class="btn view-details" onclick="openModal('poultry')">📱 View Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INVENTORY MANAGER -->
+            <div class="project-card reverse">
+                <div class="project-image">📦 INVENTORY</div>
+                <div class="project-content">
+                    <h3>Inventory Manager – Stock Management System</h3>
+                    <p class="project-description">A comprehensive full-stack inventory management solution built with React Native, designed to streamline product tracking, stock monitoring, and business operations management for enterprises and small businesses.</p>
+                    <div class="project-features">
+                        <p>Add, Edit, and Delete product management</p>
+                        <p>Real-time stock level tracking</p>
+                        <p>Detailed reports and analytics dashboard</p>
+                        <p>Secure authentication system</p>
+                        <p>Backend API with advanced filtering</p>
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-tag">React Native</span>
+                        <span class="tech-tag">Expo</span>
+                        <span class="tech-tag">Supabase</span>
+                        <span class="tech-tag">Redux</span>
+                        <span class="tech-tag">PostgreSQL</span>
+                    </div>
+                    <div class="project-links">
+                        <button class="btn view-details" onclick="openModal('inventory')">📱 View Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section class="contact" id="contact">
+        <div class="contact-content">
+            <h2 class="section-title">Get In Touch</h2>
+            <p>I'm always interested in hearing about new projects and opportunities. Whether you have a question or just want to say hello, feel free to reach out!</p>
+            <div class="contact-info">
+                <p><strong>Name:</strong> Syed Ahmed Taha</p>
+                <p><strong>Email:</strong> <a href="mailto:paraboyy56@gmail.com">paraboyy56@gmail.com</a></p>
+                <p><strong>Specialization:</strong> React Native | Full Stack Development | AI-Powered Mobile Applications</p>
+            </div>
+            <button class="btn btn-primary" onclick="window.location.href='mailto:paraboyy56@gmail.com'">Send Email 📧</button>
+        </div>
+    </section>
+
+    <!-- ==================== MODAL POULTRY PRO ==================== -->
+    <div id="poultryModal" class="modal" onclick="if(event.target === this) closeModal('poultry')">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('poultry')">×</button>
+            <h2>🐔 Poultry Pro – AI-Powered Poultry Management App</h2>
+
+            <div class="modal-section">
+                <h3>Project Overview</h3>
+                <p>Poultry Pro is a sophisticated full-stack mobile application developed with React Native and Expo, designed to bridge the gap between technology and traditional poultry practices. Targeted at small-scale farmers, local shopkeepers, and home-based chicken keepers — especially in developing regions — it addresses the lack of access to veterinary services, disease detection tools, and market information.</p>
+                <p>The app provides an AI-based disease detection system using image analysis of chicken stool samples, alongside a buy/sell marketplace, a detailed poultry farming guide, an AI chatbot for instant support, and a real-time news module covering disease outbreaks, weather conditions, and market prices. By combining all these tools in a single platform, Poultry Pro promotes better poultry health, informed decision-making, and economic growth for small-scale farmers.</p>
+            </div>
+
+            <div class="modal-section">
+                <h3>📸 App Screenshots</h3>
+                <div class="screenshots-gallery">
+                    <div class="screenshot"><div class="screenshot-inner"><img src="poultry/1.jpeg" alt="Screenshot 1"></div></div>
+                    <div class="screenshot"><div class="screenshot-inner"><img src="poultry/2.jpeg" alt="Screenshot 2"></div></div>
+                    <div class="screenshot"><div class="screenshot-inner"><img src="poultry/3.jpeg" alt="Screenshot 3"></div></div>
+                    <div class="screenshot"><div class="screenshot-inner"><img src="poultry/4.jpeg" alt="Screenshot 4"></div></div>
+                    <div class="screenshot"><div class="screenshot-inner"><img src="poultry/5.jpeg" alt="Screenshot 5"></div></div>
+                    <div class="screenshot"><div class="screenshot-inner"><img src="poultry/6.jpeg" alt="Screenshot 6"></div></div>
+                    <div class="screenshot"><div class="screenshot-inner"><img src="poultry/7.jpeg" alt="Screenshot 7"></div></div>
+                    <div class="screenshot"><div class="screenshot-inner"><img src="poultry/8.jpeg" alt="Screenshot 8"></div></div>
+                    <div class="screenshot"><div class="screenshot-inner"><img src="poultry/9.jpeg" alt="Screenshot 9"></div></div>
+                    <div class="screenshot"><div class="screenshot-inner"><img src="poultry/10.jpeg" alt="Screenshot 10"></div></div>
+                    <div class="screenshot"><div class="screenshot-inner"><img src="poultry/11.jpeg" alt="Screenshot 11"></div></div>
+                    <div class="screenshot"><div class="screenshot-inner"><img src="poultry/12.jpeg" alt="Screenshot 12"></div></div>
+                    <div class="screenshot"><div class="screenshot-inner"><img src="poultry/13.jpeg" alt="Screenshot 13"></div></div>
+                    <div class="screenshot"><div class="screenshot-inner"><img src="poultry/14.jpeg" alt="Screenshot 14"></div></div>
+                    <div class="screenshot"><div class="screenshot-inner"><img src="poultry/15.jpeg" alt="Screenshot 15"></div></div>
+                    <div class="screenshot"><div class="screenshot-inner"><img src="poultry/16.jpeg" alt="Screenshot 16"></div></div>
+                    <div class="screenshot"><div class="screenshot-inner"><img src="poultry/17.jpeg" alt="Screenshot 17"></div></div>
+                </div>
+            </div>
+
+            <div class="modal-section">
+                <h3>🎯 Core Modules & Features</h3>
+                <ul>
+                    <li><strong>Module 1 – Disease Detection:</strong> Capture or upload chicken images (stool samples) for AI-powered disease analysis. The Python-based detection engine predicts health conditions and suggests treatments.</li>
+                    <li><strong>Module 2 – Buy/Sell Platform:</strong> List chickens and poultry products with full details, chat system for buyers and sellers, and editable seller profiles.</li>
+                    <li><strong>Module 3 – Disease Information & Treatment:</strong> Browse symptoms and prevention guides for common poultry diseases. Access both veterinary and home remedy suggestions.</li>
+                    <li><strong>Module 4 – Poultry Farming Guide:</strong> Step-by-step instructions for starting a poultry farm, tips on care, hygiene, and ventilation, and a list of required equipment and resources.</li>
+                    <li><strong>Module 5 – News & Updates:</strong> Real-time news on disease outbreaks, government notices, and weather tips. Latest market prices for eggs, chickens, and feed.</li>
+                    <li><strong>Module 6 – AI Chatbot:</strong> Instant answers to user questions on poultry health and care, powered by an AI assistant available 24/7.</li>
+                    <li><strong>Module 7 (Admin) – User Activity:</strong> Manage user activities, monitor app statistics, and control chicken listings on the platform.</li>
+                    <li><strong>Module 8 (Admin) – Detection Algorithm Updates:</strong> Update the AI model for disease detection and analyze user data to improve prediction accuracy over time.</li>
+                </ul>
+            </div>
+
+            <div class="modal-section">
+                <h3>💻 Tech Stack</h3>
+                <p><strong>Frontend (Client Mobile App):</strong> React Native, Expo, Redux, React Navigation</p>
+                <p><strong>Backend (Application Layer):</strong> Node.js + Express for authentication & business logic, Python AI Engine for disease detection, REST APIs for client-AI-database communication</p>
+                <p><strong>Database & Storage (Data Layer):</strong> Supabase (PostgreSQL) — stores user profiles, poultry content, marketplace listings, AI detection results, and news feed data</p>
+                <p><strong>Admin Panel:</strong> Web-based admin dashboard for monitoring and content updates</p>
+            </div>
+
+            <div class="modal-section">
+                <h3>🏗️ Architecture (Three-Tier Modular)</h3>
+                <div class="architecture-diagram">CLIENT LAYER (React Native / Expo)
+  ├── Disease Detection UI (image upload)
+  ├── Buy/Sell Marketplace
+  ├── Farming Guide & Disease Info
+  ├── AI Chatbot Interface
+  └── News & Market Updates
+         ↓ HTTP / WebSocket
+APPLICATION LAYER
+  ├── Node.js + Express (Auth & Business Logic)
+  ├── Python AI Engine (Disease Detection Model)
+  ├── Admin Web Panel (Monitoring & Updates)
+  └── REST APIs (Client ↔ AI ↔ Database)
+         ↓ Supabase Client
+DATA LAYER (Supabase / PostgreSQL)
+  ├── users (profiles, activity logs)
+  ├── poultry_content (guides, disease info)
+  ├── marketplace (listings, seller profiles)
+  ├── ai_detections (results, input images)
+  └── news_feed (outbreaks, weather, prices)</div>
+            </div>
+
+            <div class="modal-section">
+                <h3>🚀 Key Flows</h3>
+                <div class="api-flow">
+                    <strong>Disease Detection Flow:</strong>
+                    <ul>
+                        <li>1. User captures/uploads chicken image → Sent to Python AI Engine via REST API</li>
+                        <li>2. AI model analyzes image → Returns disease prediction + confidence score</li>
+                        <li>3. Result stored in Supabase (ai_detections table)</li>
+                        <li>4. App displays diagnosis, symptoms, and treatment recommendations</li>
+                    </ul>
+                    <br>
+                    <strong>Marketplace Flow:</strong>
+                    <ul>
+                        <li>1. Seller creates listing with details and images → Stored in Supabase marketplace table</li>
+                        <li>2. Buyers browse with search and category filters</li>
+                        <li>3. In-app chat connects buyers and sellers directly</li>
+                        <li>4. Admin moderates listings via web panel</li>
+                    </ul>
+                    <br>
+                    <strong>Chatbot Flow:</strong>
+                    <ul>
+                        <li>1. User types query → Sent to AI chatbot API</li>
+                        <li>2. AI processes context and generates poultry-specific response</li>
+                        <li>3. Response displayed instantly in chat interface</li>
+                    </ul>
+                    <br>
+                    <strong>News & Market Updates:</strong>
+                    <ul>
+                        <li>1. Backend fetches/aggregates news on disease outbreaks, weather alerts, market prices</li>
+                        <li>2. Stored and served via Supabase news_feed table</li>
+                        <li>3. App displays categorized, real-time updates to users</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="modal-section">
+                <h3>👨‍💻 My Role & Contributions</h3>
+                <p><strong>Full Stack Developer:</strong> End-to-end design and development of the entire system, including:</p>
+                <ul>
+                    <li>React Native UI design with all 6 client-facing modules</li>
+                    <li>Python AI disease detection engine integration</li>
+                    <li>Node.js + Express backend for authentication and business logic</li>
+                    <li>Supabase database schema design and real-time integration</li>
+                    <li>In-app chat system for the buy/sell marketplace</li>
+                    <li>AI chatbot integration for instant user support</li>
+                    <li>Admin web panel for user activity monitoring</li>
+                    <li>Redux state management across all modules</li>
+                    <li>Performance optimization and error handling</li>
+                </ul>
+            </div>
+
+            <div class="modal-section">
+                <h3>🔥 Challenges I Solved</h3>
+                <ul>
+                    <li><strong>AI Integration in Mobile:</strong> Connected a Python-based ML model with a React Native app via REST API, handling image compression and asynchronous prediction responses</li>
+                    <li><strong>Multi-Module State Management:</strong> Designed Redux store to handle independent state for marketplace, detection results, news, and chatbot without conflicts</li>
+                    <li><strong>Real-time News Feed:</strong> Integrated dynamic news aggregation for disease outbreaks, weather, and market prices with efficient caching strategies</li>
+                    <li><strong>Image Upload Pipeline:</strong> Built optimized image capture → compress → upload → AI inference pipeline to minimize latency and bandwidth</li>
+                    <li><strong>Role-based Admin Controls:</strong> Implemented separate admin web panel with permissions to moderate listings, update AI models, and monitor user activity</li>
+                    <li><strong>Offline Accessibility:</strong> Cached farming guides and disease information locally so users in low-connectivity rural areas can still access critical content</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL INVENTORY MANAGER ==================== -->
+    <div id="inventoryModal" class="modal" onclick="if(event.target === this) closeModal('inventory')">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('inventory')">×</button>
+            <h2>📦 Inventory Manager – Stock Management System</h2>
+
+            <div class="modal-section">
+                <h3>Project Overview</h3>
+                <p>Inventory Manager is a powerful full-stack mobile application built with React Native and Expo, designed to streamline inventory operations for businesses of all sizes. The application provides comprehensive tools for product management, stock tracking, and business analytics using Supabase as the backend.</p>
+            </div>
+
+            <div class="modal-section">
+                <h3>📸 App Screenshots</h3>
+                <div class="screenshots-gallery">
+                    <div class="screenshot"><div class="screenshot-inner"><img src="inventory/1.png" alt="Screenshot 1"></div></div>
+                    <div class="screenshot"><div class="screenshot-inner"><img src="inventory/2.png" alt="Screenshot 2"></div></div>
+                    <div class="screenshot"><div class="screenshot-inner"><img src="inventory/3.png" alt="Screenshot 3"></div></div>
+                    <div class="screenshot"><div class="screenshot-inner"><img src="inventory/4.png" alt="Screenshot 4"></div></div>
+                    <div class="screenshot"><div class="screenshot-inner"><img src="inventory/5.png" alt="Screenshot 5"></div></div>
+                    <div class="screenshot"><div class="screenshot-inner"><img src="inventory/6.png" alt="Screenshot 6"></div></div>
+                    <div class="screenshot"><div class="screenshot-inner"><img src="inventory/7.jpeg" alt="Screenshot 7"></div></div>
+                    <div class="screenshot"><div class="screenshot-inner"><img src="inventory/8.jpeg" alt="Screenshot 8"></div></div>
+                    <div class="screenshot"><div class="screenshot-inner"><img src="inventory/9.jpeg" alt="Screenshot 9"></div></div>
+                    <div class="screenshot"><div class="screenshot-inner"><img src="inventory/10.jpeg" alt="Screenshot 10"></div></div>
+                    <div class="screenshot"><div class="screenshot-inner"><img src="inventory/11.jpeg" alt="Screenshot 11"></div></div>
+                    <div class="screenshot"><div class="screenshot-inner"><img src="inventory/12.jpeg" alt="Screenshot 12"></div></div>
+                    <div class="screenshot"><div class="screenshot-inner"><img src="inventory/13.jpeg" alt="Screenshot 13"></div></div>
+                    <div class="screenshot"><div class="screenshot-inner"><img src="inventory/14.jpeg" alt="Screenshot 14"></div></div>
+                    <div class="screenshot"><div class="screenshot-inner"><img src="inventory/15.jpeg" alt="Screenshot 15"></div></div>
+                </div>
+            </div>
+
+            <div class="modal-section">
+                <h3>🎯 Core Features</h3>
+                <ul>
+                    <li><strong>Authentication Screens:</strong> Splash screen with auto-login, Sign Up with role selection (Admin/Staff), Secure Login with Supabase Auth</li>
+                    <li><strong>Dashboard:</strong> Total Products counter, Low Stock alerts, Today's Sales summary, Monthly Profit visualization, Weekly Sales graph, Top selling products chart</li>
+                    <li><strong>Product Management:</strong> Complete CRUD operations - Add, Edit, Delete products with SKU, category, cost/selling price, quantity, low stock alert levels, supplier info, expiry dates, and image uploads</li>
+                    <li><strong>Category Management:</strong> Create and manage product categories, view total products per category, organize inventory efficiently</li>
+                    <li><strong>Supplier Management:</strong> Maintain supplier database with contact information, address, and notes for purchase tracking</li>
+                    <li><strong>Stock Management:</strong> Stock In/Out with reason tracking, real-time stock updates, and low stock notifications</li>
+                    <li><strong>Sales & Invoicing:</strong> Create invoices with multiple products, automatic total calculation, payment method selection, customer details, and sales history</li>
+                    <li><strong>Reports & Analytics:</strong> Daily, Weekly, Monthly reports with profit/loss calculations and visual charts</li>
+                    <li><strong>Notifications:</strong> Low stock alerts, expiry date warnings, and real-time push notifications</li>
+                    <li><strong>Staff & Roles:</strong> Admin controls for staff management with role-based permission UI</li>
+                    <li><strong>Settings:</strong> User profile management, password change, dark mode toggle</li>
+                </ul>
+            </div>
+
+            <div class="modal-section">
+                <h3>💻 Tech Stack</h3>
+                <p><strong>Frontend:</strong> React Native, Expo, Redux (State Management), React Navigation, Custom UI Components</p>
+                <p><strong>Backend & Database:</strong> Supabase (PostgreSQL), Supabase Authentication, Real-time Listeners, Edge Functions, Cloud Storage for images</p>
+            </div>
+
+            <div class="modal-section">
+                <h3>🏗️ Architecture Diagram</h3>
+                <div class="architecture-diagram">Frontend (React Native/Expo)
+         ↓
+    Redux Store (State Management)
+         ↓
+    Supabase Client (Auth, Database, Storage)
+         ↓
+    PostgreSQL Database
+    ├─ users (authentication)
+    ├─ products (inventory)
+    ├─ categories (organization)
+    ├─ suppliers (vendors)
+    ├─ stock_logs (tracking)
+    ├─ invoices (sales)
+    ├─ roles (permissions)
+    └─ notifications (alerts)</div>
+            </div>
+
+            <div class="modal-section">
+                <h3>🚀 Database & API Flow</h3>
+                <div class="api-flow">
+                    <strong>Authentication Flow:</strong>
+                    <ul>
+                        <li>1. User SignUp → Supabase Auth creates account → Role stored in users table</li>
+                        <li>2. Splash Screen checks session → Auto-redirect to Dashboard if logged in</li>
+                        <li>3. Login → Supabase verifies credentials → JWT token in secure storage</li>
+                    </ul>
+                    <br>
+                    <strong>Stock Management Flow:</strong>
+                    <ul>
+                        <li>1. Stock In/Out transaction triggered</li>
+                        <li>2. Quantity updated in products table</li>
+                        <li>3. Entry logged in stock_logs table</li>
+                        <li>4. Low stock check → notification created if threshold exceeded</li>
+                        <li>5. Dashboard recalculates totals in real-time</li>
+                    </ul>
+                    <br>
+                    <strong>Sales & Invoice Flow:</strong>
+                    <ul>
+                        <li>1. Create Invoice → Customer details + Products selected</li>
+                        <li>2. Inserted into invoices + invoice_items tables</li>
+                        <li>3. Product quantities auto-reduced (Stock Out)</li>
+                        <li>4. Dashboard totals update in real-time</li>
+                    </ul>
+                    <br>
+                    <strong>Reports Generation:</strong>
+                    <ul>
+                        <li>1. Filter by date range (Daily/Weekly/Monthly)</li>
+                        <li>2. Query aggregation (SUM, COUNT, GROUP BY)</li>
+                        <li>3. Calculate profit = (selling_price - cost_price) × quantity</li>
+                        <li>4. Charts rendered with Recharts library</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="modal-section">
+                <h3>👨‍💻 My Role & Contributions</h3>
+                <p><strong>Full Stack Developer:</strong> End-to-end development from concept to production:</p>
+                <ul>
+                    <li>React Native UI design with responsive layouts for all screen sizes</li>
+                    <li>Complete Supabase integration — database design, authentication, and real-time listeners</li>
+                    <li>Redux store architecture for managing complex multi-module state</li>
+                    <li>PostgreSQL schema design with proper relationships and constraints</li>
+                    <li>Authentication system with role-based access control</li>
+                    <li>Real-time data synchronization across all components</li>
+                    <li>Image upload and cloud storage integration</li>
+                    <li>Analytics and report generation with chart visualization</li>
+                    <li>Notification system for alerts (low stock, expiry)</li>
+                </ul>
+            </div>
+
+            <div class="modal-section">
+                <h3>🔥 Challenges I Solved</h3>
+                <ul>
+                    <li><strong>Real-time Synchronization:</strong> Implemented Supabase real-time listeners to instantly update Redux store when data changes</li>
+                    <li><strong>Complex State Management:</strong> Designed Redux structure for products, categories, suppliers, stock logs, and invoices without state conflicts</li>
+                    <li><strong>Offline Support:</strong> Built offline-first architecture with local caching, syncing with Supabase when connection restored</li>
+                    <li><strong>Role-Based Access Control:</strong> UI elements hide/show based on user role, restricting sensitive operations to admins only</li>
+                    <li><strong>Image Upload Optimization:</strong> Optimized image compression before upload to reduce bandwidth and storage costs</li>
+                    <li><strong>Report Generation:</strong> Efficient aggregation queries (SUM, COUNT, GROUP BY) to generate reports without loading massive datasets</li>
+                    <li><strong>Performance Tuning:</strong> FlatList virtualization, pagination, and selective data fetching to maintain smooth 60 FPS</li>
+                </ul>
+            </div>
+
+            <div class="modal-section">
+                <h3>📋 Database Tables Overview</h3>
+                <div class="architecture-diagram">users         - id, email, password, name, role, created_at
+products      - id, name, sku, category_id, cost_price, selling_price,
+                quantity, low_stock_level, supplier_id, expiry_date,
+                image_url, created_at
+categories    - id, name, description
+suppliers     - id, name, phone, address, notes
+stock_logs    - id, product_id, quantity, type (in/out), reason,
+                user_id, created_at
+invoices      - id, invoice_number, customer_name, total_amount,
+                payment_method, created_at
+invoice_items - id, invoice_id, product_id, quantity, unit_price, subtotal
+sales         - id, invoice_id, amount, date
+roles         - id, name, permissions (JSON)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer>
+        <p>&copy; 2024 Syed Ahmed Taha. All rights reserved. | React Native Developer | Full Stack Engineer</p>
+        <p>Built with ❤️ using HTML5, CSS3, and JavaScript</p>
+    </footer>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        function scrollToContact() {
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function openModal(projectId) {
+            const modal = projectId === 'poultry'
+                ? document.getElementById('poultryModal')
+                : document.getElementById('inventoryModal');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(projectId) {
+            const modal = projectId === 'poultry'
+                ? document.getElementById('poultryModal')
+                : document.getElementById('inventoryModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                if (document.getElementById('poultryModal').classList.contains('active')) closeModal('poultry');
+                if (document.getElementById('inventoryModal').classList.contains('active')) closeModal('inventory');
+            }
+        });
+
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(15, 23, 42, 0.95)';
+                nav.style.boxShadow = '0 10px 40px rgba(0, 0, 0, 0.5)';
+            } else {
+                nav.style.background = 'rgba(15, 23, 42, 0.92)';
+                nav.style.boxShadow = '0 8px 32px rgba(0, 0, 0, 0.3)';
+            }
+        });
+
+        window.addEventListener('load', function() {
+            window.scrollTo(0, 0);
+        });
+
+        if (window.location.hash) {
+            setTimeout(function() {
+                window.location.hash = '';
+            }, 0);
+        }
+    </script>
+</body>
+</html>
